@@ -1,12 +1,31 @@
 {
   "name": "json-server-vercel",
   "version": "1.0.0",
-  "description": "Deploy JSON Server to Vercel",
-  "main": "api/server.js",
+  "private": true,
+  "description": "Read-only JSON Server v2 API template for Vercel",
+  "type": "module",
   "scripts": {
-    "start": "node api/server.js"
+    "dev": "node --watch src/dev.ts",
+    "start": "node src/dev.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "oxlint api src test scripts",
+    "test": "node --test test/*.test.ts",
+    "types:generate": "node scripts/generate-types.mjs",
+    "types:check": "node scripts/generate-types.mjs --check",
+    "check": "pnpm lint && pnpm types:check && pnpm typecheck && pnpm test && pnpm audit --audit-level=high"
   },
   "dependencies": {
-    "json-server": "^0.17.0"
-  }
+    "@hono/node-server": "2.2.0",
+    "hono": "5.0.6",
+    "json-server": "2.0.0-rc.3"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "oxlint": "1.100.0",
+    "typescript": "7.1.2"
+  },
+  "engines": {
+    "node": "26.x"
+  },
+  "packageManager": "pnpm@12.31.0"
 }

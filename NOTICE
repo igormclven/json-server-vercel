@@ -1,0 +1,9 @@
+json-server-vercel
+
+This project is based on json-server-vercel by Kit Loong:
+https://github.com/kitloong/json-server-vercel
+
+The original project is licensed under the MIT license. See LICENSE.
+
+JSON Server is developed by typicode:
+https://github.com/typicode/json-server

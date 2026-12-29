@@ -1,4 +1,9 @@
 # Dependency directories
 node_modules/
 
+.vercel
+.env*
+coverage
+*.sqlite
+.DS_Store
 .idea
